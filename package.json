@@ -1,0 +1,23 @@
+{
+  "name": "freitagsrunde",
+  "version": "0.1.0",
+  "description": "Freitagsrunde, der Human Flight Recorder für Erfahrungswissen in einer einzigen HTML-Datei",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check && node --test 'tests/**/*.test.mjs'",
+    "speicher": "node tests/speicher.mjs",
+    "karte": "node tests/karte.mjs",
+    "qa": "node tests/ui.mjs",
+    "test": "npm run check && npm run speicher && npm run karte && npm run qa"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "lucide-static": "1.94.0",
+    "playwright": "1.66.1"
+  }
+}

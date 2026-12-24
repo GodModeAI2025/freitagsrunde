@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.env*
+*.zip
+private/
+artifacts/
+# Sicherungen und Karten aus der App
+freitagsrunde-*.json
+karte-*.html
+Beispiel-*

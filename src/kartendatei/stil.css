@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light dark;
+  --tisch: #d9dee1;
+  --papier: #fcfbf7;
+  --tinte: #17191c;
+  --leise: #545b61;
+  --linie: #d5d3ca;
+  --spur: #c23c07;
+  --orange: #ff5b1a;
+  --metall: #22272b;
+  --taste: #343b41;
+  --hell: #f3f1ec;
+  --matt: #b9c0c5;
+  font: 1.0625rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tisch: #101214;
+    --papier: #1d2124;
+    --tinte: #ece9e2;
+    --leise: #a9b0b5;
+    --linie: #3a4045;
+    --spur: #ff8a57;
+    --metall: #262c31;
+    --taste: #3a4249;
+  }
+}
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--tisch); color: var(--tinte); overflow-wrap: anywhere; }
+h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; border: 0; }
+.vorrat { position: absolute; }
+.mitte { max-width: 66rem; margin: auto; padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)); }
+
+/* Der Rekorder: orange lackiert, ein reflektierender Streifen, unten der Schlitz, aus dem das Papier kommt. */
+.geraet { position: relative; background: var(--orange); color: #17191c; padding: 1.25rem 0 2.6rem; }
+.schild { display: flex; flex-wrap: wrap; gap: 0 .75rem; align-items: baseline; font-weight: 700; padding-bottom: .5rem; border-bottom: .5rem solid #fff; }
+.schild span { font-size: .8125rem; letter-spacing: .09em; text-transform: uppercase; }
+.geraet h1 { font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.05; letter-spacing: -.025em; margin: 1.1rem 0 .5rem; }
+.geraet h1 + p { max-width: 38rem; font-weight: 500; }
+.schlitz { position: absolute; bottom: 0; left: 0; right: 0; height: 1rem; background: #17191c; }
+
+.streifen { position: relative; margin-top: -.4rem; padding: 1.75rem 1.1rem 1.75rem 2.6rem; background: var(--papier); box-shadow: 0 .5rem 1.5rem #0003; }
+/* Führungslöcher des Papierstreifens */
+.streifen::before { content: ''; position: absolute; inset: 0 auto 0 .65rem; width: .8rem; background: radial-gradient(circle at center, var(--tisch) .32rem, #0000 .36rem) 0 .3rem / .8rem 1.6rem repeat-y; }
+.anker { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-weight: 600; }
+.anker span { font-weight: 400; color: var(--leise); }
+.streifen h2 { font-size: clamp(1.4rem, 5.6vw, 1.9rem); line-height: 1.18; letter-spacing: -.015em; text-wrap: balance; margin: .5rem 0 1.4rem; }
+.streifen section { padding: .9rem 0; border-top: 1px solid var(--linie); }
+.streifen h3 { font-size: .9375rem; color: var(--leise); font-weight: 600; margin-bottom: .2rem; }
+.text { white-space: pre-line; }
+.text + .text { margin-top: .6rem; }
+.streifen section > ul { padding-left: 1.15rem; }
+.streifen section > ul li::marker { color: var(--spur); }
+.offen { color: var(--leise); font-style: italic; }
+.von { padding-top: .9rem; border-top: 1px solid var(--linie); color: var(--leise); font-size: .9375rem; }
+.streifen .sicherheit { border-top: 3px solid var(--spur); }
+.kritisch li { font-weight: 600; }
+.einstufung { margin: .1rem 0 .3rem; }
+.marke { display: flex; gap: .5rem; align-items: center; color: var(--spur); font-weight: 700; margin: .1rem 0 .3rem; }
+.marke svg { flex: none; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Die Schritte hängen an einer Linie wie Marken auf dem Aufzeichnungsband. */
+.schritte { list-style: none; counter-reset: schritt; padding-top: .4rem; }
+.schritte li { position: relative; counter-increment: schritt; padding: 0 0 1.1rem 2.7rem; font-weight: 500; }
+.schritte li::before { content: counter(schritt); position: absolute; left: 0; top: -.15rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 2px solid var(--spur); border-radius: 50%; background: var(--papier); font-weight: 700; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.schritte li:not(:last-child)::after { content: ''; position: absolute; left: calc(.95rem - 1px); top: 1.75rem; bottom: .15rem; border-left: 2px solid var(--spur); }
+.schritte li:last-child { padding-bottom: 0; }
+.schritte p::first-letter { text-transform: uppercase; }
+.woran { font-weight: 400; color: var(--leise); }
+.woran::before { content: 'Woran du es merkst: '; }
+
+/* Das Pult bleibt in beiden Farbwelten dunkles Metall. */
+.pult { background: var(--metall); color: var(--hell); padding: 1.25rem 1.1rem 1.5rem; }
+.spur { display: flex; align-items: center; margin-bottom: 1.25rem; color: var(--matt); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.spur i { width: .95rem; height: .95rem; flex: none; border: 2px solid var(--matt); border-radius: 50%; }
+.spur i + i { margin-left: 1.6rem; position: relative; }
+.spur i + i::before { content: ''; position: absolute; right: calc(100% + 2px); top: calc(50% - 1px); width: 1.6rem; border-top: 2px solid var(--matt); }
+.spur .an { background: var(--orange); border-color: var(--orange); }
+.spur span { margin-left: .9rem; }
+.pult fieldset { min-width: 0; margin-bottom: 1.5rem; }
+.pult legend { font-size: 1.125rem; font-weight: 650; line-height: 1.35; margin-bottom: .6rem; }
+.tasten { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: .5rem; }
+.lang { grid-template-columns: 1fr; }
+.tasten label { position: relative; display: grid; }
+.tasten input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tasten span { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .4rem .6rem; text-align: center; line-height: 1.25; font-weight: 600; background: var(--taste); border: 2px solid #0000; border-radius: .35rem; }
+.lang span { justify-content: start; text-align: left; min-height: 3rem; padding-inline: .9rem; }
+.tasten input:hover + span { border-color: var(--matt); }
+.tasten input:checked + span { background: var(--orange); color: #17191c; border-color: var(--orange); }
+.tasten input:checked + span::before { content: '\2713'; content: '\2713' / ''; margin-right: .45rem; font-weight: 800; }
+:focus-visible, .tasten input:focus-visible + span { outline: 3px solid var(--hell); outline-offset: 3px; }
+.geraet :focus-visible, .streifen :focus-visible { outline-color: var(--tinte); }
+.feld { display: block; font-weight: 600; }
+.pult textarea { display: block; width: 100%; margin-top: .5rem; padding: .7rem .8rem; font: inherit; font-weight: 400; color: var(--tinte); background: var(--papier); border: 1px solid var(--matt); border-radius: .35rem; resize: vertical; }
+.pult #code { font: .875rem/1.45 ui-monospace, Menlo, Consolas, monospace; }
+.haupt, .neben { display: grid; place-items: center; width: 100%; min-height: 3.5rem; margin-top: 1rem; padding: .5rem 1rem; font: inherit; font-weight: 700; text-align: center; text-decoration: none; border: 2px solid var(--orange); border-radius: .35rem; cursor: pointer; }
+.haupt { background: var(--orange); color: #17191c; }
+.neben { color: var(--hell); border-color: var(--matt); }
+.haupt:active, .neben:active { translate: 0 1px; }
+.hinweis { min-height: 1.5rem; margin-top: .6rem; font-weight: 600; }
+#fertig { margin-top: .5rem; padding-top: 1.4rem; border-top: .35rem solid var(--orange); }
+#fertig h2 { font-size: 1.375rem; line-height: 1.2; margin-bottom: .4rem; outline-offset: .4rem; }
+footer.mitte { padding-block: 1.25rem 2rem; color: var(--leise); font-size: .9375rem; }
+footer p { max-width: 46rem; }
+.ohne { padding-block: 1.5rem; }
+.ohne pre { margin-top: 1rem; white-space: pre-wrap; font: inherit; }
+
+@media (min-width: 60rem) {
+  #blatt { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; column-gap: 1.5rem; align-items: start; }
+  .streifen { padding: 2.25rem 2.25rem 2.25rem 3.75rem; }
+  .streifen::before { left: 1.2rem; }
+  .pult { position: sticky; top: 1rem; margin-top: 1.5rem; }
+  .wege { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tasten span, .spur i { transition: background-color .15s, border-color .15s; }
+  .streifen { animation: vorschub .5s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes vorschub { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 -2rem -2rem -2rem); } }
+}
+@media (prefers-contrast: more) { :root { --leise: var(--tinte); --matt: #fff; } }
+@media (forced-colors: active) {
+  .tasten span, .pult { border: 2px solid ButtonText; }
+  .tasten input:checked + span { border-color: Highlight; }
+  .spur .an { background: Highlight; }
+}

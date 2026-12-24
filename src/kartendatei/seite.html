@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="%%CSP%%">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Freitagsrunde: Stimmt das so?</title>
+<link rel="icon" href="%%MARKE%%">
+<style>%%STIL%%</style>
+</head>
+<body>
+<header class="geraet">
+<div class="mitte">
+<p class="schild">Freitagsrunde <span>Human Flight Recorder</span></p>
+<h1>Stimmt das so?</h1>
+<p>Jemand aus dem Kollegium hat etwas festgehalten, das andere später brauchen. Lies es kurz durch und beantworte vier Fragen. Das dauert etwa eine Minute.</p>
+</div>
+<div class="schlitz"></div>
+</header>
+<noscript>
+<div class="mitte ohne">
+<p><strong>Diese Ansicht führt keine Skripte aus,</strong> das ist in der Vorschau von Mailprogrammen üblich. Öffne die Datei in einem Browser. Oder lies hier und antworte einfach auf die Nachricht, mit der die Karte kam.</p>
+<pre>%%TEXT%%</pre>
+</div>
+</noscript>
+<main class="mitte" id="blatt" hidden>
+<article class="streifen" id="streifen"></article>
+<form class="pult" id="pult" novalidate>
+<div class="spur" id="spur"></div>
+<div id="fragen"></div>
+<label class="feld" for="kommentar"><span id="wunsch"></span><textarea id="kommentar" rows="3" maxlength="500"></textarea></label>
+<button class="haupt" id="los">Antwort fertig</button>
+<p class="hinweis" id="fehlt" role="alert"></p>
+<section id="fertig" hidden>
+<h2 id="danke" tabindex="-1">Jetzt noch zurückschicken</h2>
+<p>In diesem Code steckt deine Antwort. Füge ihn in die Mail oder den Teamkanal ein, aus dem die Karte kam.</p>
+<textarea id="code" rows="4" readonly aria-label="Antwortcode"></textarea>
+<div class="wege">
+<button type="button" class="haupt" id="kopieren">Code kopieren</button>
+<a class="neben" id="mail">Mail öffnen</a>
+</div>
+<p class="hinweis" id="stand" role="status"></p>
+</section>
+</form>
+</main>
+<footer class="mitte">
+<p>Die Karte und dein Antwortcode sind lesbar, nicht verschlüsselt. Diese Datei speichert nichts und ruft nichts aus dem Netz ab. Eine Anmeldung gibt es nicht, Namen sind selbst angegeben: Deine Antwort zählt für die Person, an die diese Karte ging.</p>
+</footer>
+<svg width="0" height="0" class="vorrat" aria-hidden="true">
+<symbol id="z-warnung" viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+</svg>
+<script type="application/json" id="karte">%%KARTE%%</script>
+<script>%%SKRIPT%%</script>
+</body>
+</html>
